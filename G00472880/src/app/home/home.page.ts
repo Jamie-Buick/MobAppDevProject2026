@@ -29,6 +29,7 @@ export class HomePage {
     this.getTrendingMovies();
   }
 
+  // Get the trending movies of the day.
   async getTrendingMovies() {
    
     const options: HttpOptions = {
@@ -39,6 +40,16 @@ export class HomePage {
     this.trendingMovies = result.data.results;
     console.log(options.url);
     console.log(result.data);
+  }
+  
+
+
+  // Word limit for overview on the cards to help keep card height similar.
+  overviewWordLimit(text:string, limit:number){
+    if (text.length <= limit){
+      return text;
+    }
+    return text.substring(0,limit) + '...';
   }
 
 

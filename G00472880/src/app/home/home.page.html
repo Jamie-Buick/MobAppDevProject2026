@@ -24,7 +24,7 @@
     <ion-card-header>
       <ion-card-title>{{result.original_title}}</ion-card-title>
     </ion-card-header>
-    <ion-card-content>{{result.overview}}</ion-card-content>
+    <ion-card-content>{{ overviewWordLimit(result.overview, 150) }}</ion-card-content>
   </ion-card>
 
 </ion-content>
