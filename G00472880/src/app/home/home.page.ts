@@ -1,17 +1,46 @@
 import { Component } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonSearchbar, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle } from '@ionic/angular/standalone';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { addIcons } from 'ionicons'; // Required to register icons
 import {search, close, heart, trashBin } from 'ionicons/icons'; // Import the specific icon
+
+import { MyHttp } from '../services/http';
+import { HttpOptions } from '@capacitor/core';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonSearchbar, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonCardSubtitle],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonSearchbar, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, CommonModule, FormsModule],
 })
 export class HomePage {
-  constructor() {
+  constructor(private mhs:MyHttp) {
     addIcons({ heart, trashBin, search,  close });
   }
+
+
+  apiKey: string = "bead92a6fcc964dda655b484b7534707";
+  trendingMovies: any;
+  title: string = "Today's Trending";
+
+  async ngOnInit() {
+    this.getTrendingMovies();
+  }
+
+  async getTrendingMovies() {
+   
+    const options: HttpOptions = {
+      url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
+    };
+
+    let result = await this.mhs.get(options);
+    this.trendingMovies = result.data.results;
+    console.log(options.url);
+    console.log(result.data);
+  }
+
+
+
 }
