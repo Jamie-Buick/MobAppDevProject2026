@@ -33,7 +33,6 @@ link: any;
   // Get the trending movies of the day.
   async getTrendingMovies() {
     
-    
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
     };
@@ -46,22 +45,30 @@ link: any;
   
 
 
-  // Get the trending movies of the day.
+  // Get the searched movie if the input is not empty
   async getUserInput() {
+    console.log("Input value:", this.userInput);
+    if ( (this.userInput.trim() !== "" ) ) { // handles empty search or a whitespace search
 
-    console.log(this.userInput);
-    this.title = this.userInput;
-
-    const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/search/movie?query=${this.userInput}&api_key=${this.apiKey}`
-    };
-
-    let result = await this.mhs.get(options);
-    this.trendingMovies = result.data.results;
+      console.log(this.userInput);
+      this.title = this.userInput;
+  
+      const options: HttpOptions = {
+        url: `https://api.themoviedb.org/3/search/movie?query=${this.userInput}&api_key=${this.apiKey}`
+      };
+  
+      let result = await this.mhs.get(options);
+      this.trendingMovies = result.data.results;
+      
+  
+      console.log(options.url);
+      console.log(result.data);
     
 
-    console.log(options.url);
-    console.log(result.data);
+    }
+    else {
+      this.getTrendingMovies(); 
+    }
     
   }
  
