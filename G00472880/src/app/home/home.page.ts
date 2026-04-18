@@ -16,14 +16,15 @@ import { HttpOptions } from '@capacitor/core';
   imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, CommonModule, FormsModule, IonInput],
 })
 export class HomePage {
+link: any;
   constructor(private mhs:MyHttp) {
     addIcons({ heart, trashBin, search,  close });
   }
 
-
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
   trendingMovies: any;
   title: string = "Today's Trending";
+  userInput : String = "";
 
   async ngOnInit() {
     this.getTrendingMovies();
@@ -43,6 +44,27 @@ export class HomePage {
   }
   
 
+
+  // Get the trending movies of the day.
+  async getUserInput() {
+
+    console.log(this.userInput);
+
+
+  /*
+    const options: HttpOptions = {
+      url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
+    };
+
+    let result = await this.mhs.get(options);
+    this.trendingMovies = result.data.results;
+    
+
+    console.log(options.url);
+    console.log(result.data);
+    */
+  }
+ 
 
   // Word limit for overview on the cards to help keep card height similar.
   overviewWordLimit(text:string, limit:number){
