@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonInput } from '@ionic/angular/standalone';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { addIcons } from 'ionicons'; // Required to register icons
-import {search, close, heart, trashBin } from 'ionicons/icons'; // Import the specific icon
+import {search, close, heart, trashBin, home } from 'ionicons/icons'; // Import the specific icon
 
 import { MyHttp } from '../services/http';
 import { HttpOptions } from '@capacitor/core';
@@ -13,12 +14,12 @@ import { HttpOptions } from '@capacitor/core';
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, CommonModule, FormsModule, IonInput],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, CommonModule, FormsModule, IonInput, RouterLink],
 })
 export class HomePage {
 link: any;
   constructor(private mhs:MyHttp) {
-    addIcons({ heart, trashBin, search,  close });
+    addIcons({ heart, trashBin, search, close });
   }
 
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
@@ -59,12 +60,10 @@ link: any;
   
       let result = await this.mhs.get(options);
       this.trendingMovies = result.data.results;
-      
-  
-      console.log(options.url);
-      console.log(result.data);
     
-
+     // console.log(options.url);
+     // console.log(result.data);
+    
     }
     else {
       this.getTrendingMovies(); 
