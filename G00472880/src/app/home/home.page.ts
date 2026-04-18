@@ -24,7 +24,7 @@ link: any;
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
   trendingMovies: any;
   title: string = "Today's Trending";
-  userInput : String = "";
+  userInput : string = "";
 
   async ngOnInit() {
     this.getTrendingMovies();
@@ -32,15 +32,16 @@ link: any;
 
   // Get the trending movies of the day.
   async getTrendingMovies() {
-   
+    
+    
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
     };
 
     let result = await this.mhs.get(options);
     this.trendingMovies = result.data.results;
-    console.log(options.url);
-    console.log(result.data);
+   // console.log(options.url);
+   // console.log(result.data);
   }
   
 
@@ -49,11 +50,10 @@ link: any;
   async getUserInput() {
 
     console.log(this.userInput);
+    this.title = this.userInput;
 
-
-  /*
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/search/movie?query=${this.userInput}&api_key=${this.apiKey}`
     };
 
     let result = await this.mhs.get(options);
@@ -62,7 +62,7 @@ link: any;
 
     console.log(options.url);
     console.log(result.data);
-    */
+    
   }
  
 
