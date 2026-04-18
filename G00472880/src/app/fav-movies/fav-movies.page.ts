@@ -15,7 +15,9 @@ import { home } from 'ionicons/icons';
 })
 export class FavMoviesPage implements OnInit {
 
-  constructor() { addIcons({  home });}
+  constructor() { 
+    addIcons({  home });
+}
 
   ngOnInit() {
   }
