@@ -30,8 +30,7 @@ export class MovieDetailsPage implements OnInit {
     const id = await this.sd.get("movieID");
     console.log(id);
     await this.getMovieDetails(id);
-    // Now call your http service using the ID
-    //this.getMovieDetails(id);
+ 
   }
 
 

@@ -43,7 +43,7 @@ link: any;
     this.trendingMovies = result.data.results;
    // console.log(options.url);
    // console.log(result.data);
-   // console.log(this.trendingMovies);
+    console.log(this.trendingMovies);
   
   }
   
@@ -76,14 +76,18 @@ link: any;
     
   }
  
-  getMovieID(id : string) {
+  getMovieInfo(id : string, overview : string) {
     //console.log(id);
     this.saveMovieID(id);
+    this.saveMovieOverview(overview)
   }
 
   saveMovieID(id : string) {
     this.sd.set("movieID", id )
+  }
 
+  saveMovieOverview(overview : string) {
+    this.sd.set("movieOverview", overview )
   }
 
 
