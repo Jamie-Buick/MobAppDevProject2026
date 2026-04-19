@@ -42,6 +42,8 @@ link: any;
     this.trendingMovies = result.data.results;
    // console.log(options.url);
    // console.log(result.data);
+    console.log(this.trendingMovies);
+  
   }
   
 
@@ -60,9 +62,11 @@ link: any;
   
       let result = await this.mhs.get(options);
       this.trendingMovies = result.data.results;
+      this.trendingMovies
     
      // console.log(options.url);
      // console.log(result.data);
+     
     
     }
     else {
@@ -71,6 +75,15 @@ link: any;
     
   }
  
+  getMovieID(id : string) {
+    console.log(id);
+  }
+
+  saveMovieID() {
+
+  }
+
+
 
   // Word limit for overview on the cards to help keep card height similar.
   overviewWordLimit(text:string, limit:number){
