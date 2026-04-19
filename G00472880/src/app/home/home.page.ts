@@ -63,12 +63,10 @@ link: any;
   
       let result = await this.mhs.get(options);
       this.trendingMovies = result.data.results;
-      this.trendingMovies
-    
+      
      // console.log(options.url);
      // console.log(result.data);
      
-    
     }
     else {
       this.getTrendingMovies(); 
@@ -76,14 +74,19 @@ link: any;
     
   }
  
-  getMovieInfo(id : string, overview : string) {
+  getMovieInfo(id : string, title: string, overview : string) {
     //console.log(id);
     this.saveMovieID(id);
-    this.saveMovieOverview(overview)
+    this.saveMovieTitle(title);
+    this.saveMovieOverview(overview);
   }
 
   saveMovieID(id : string) {
-    this.sd.set("movieID", id )
+    this.sd.set("movieID", id );
+  }
+
+  saveMovieTitle(title : string) {
+    this.sd.set("movieTitle", title );
   }
 
   saveMovieOverview(overview : string) {

@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Movie Details
+     {{movieTitle}}
     </ion-title>
     <ion-buttons slot="end">
 
@@ -16,4 +16,35 @@
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-text color="dark">
+    <p>{{movieOverview}}</p>
+  </ion-text>
+  
+  <ion-button size="large" color="primary" fill="outline">
+    <ion-icon slot="start"  name="heart"></ion-icon>
+    ADD TO FAVOURITES
+  </ion-button>
+
+  <h1>Cast</h1>
+  <ion-card [routerLink]="['/movie-details']"  *ngFor="let actor of cast" >
+    <img src="https://image.tmdb.org/t/p/w200/{{actor.profile_path}}" /> 
+    <ion-card-header>
+      <ion-card-title>{{actor.character}}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>{{actor.name}}</ion-card-content>
+  </ion-card>  
+
+  <h1>Crew</h1>
+  <ion-card [routerLink]="['/movie-details']"  *ngFor="let member of crew" >
+    <img src="https://image.tmdb.org/t/p/w200/{{member.profile_path}}" /> 
+    <ion-card-header>
+      <ion-card-title>{{member.job}}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>{{member.name}}</ion-card-content>
+  </ion-card> 
+
+</ion-content>
 

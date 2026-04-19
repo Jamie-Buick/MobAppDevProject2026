@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon } from '@ionic/angular/standalone';
+import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { home, heart } from 'ionicons/icons';
 import { MyHttp } from '../services/http';
@@ -15,22 +15,37 @@ import { HttpOptions } from '@capacitor/core';
   templateUrl: './movie-details.page.html',
   styleUrls: ['./movie-details.page.scss'],
   standalone: true,
-  imports: [IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink]
+  imports: [IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent]
 })
-export class MovieDetailsPage implements OnInit {
+export class MovieDetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData) {
     addIcons({  home, heart });
    }
 
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
+  movieOverview : string ="";
+  movieTitle : string = "";
+  cast: any;
+  crew : any;
 
 
-  async ngOnInit() {
+  async ionViewWillEnter() {
+    this.movieOverview ="";
+    this.movieTitle = "";
+    this.cast = [];
+    this.crew = [];
+
     const id = await this.sd.get("movieID");
-    console.log(id);
+    //console.log(id);
+    await this.getMovieInfo();
     await this.getMovieDetails(id);
  
+  }
+
+ async getMovieInfo(){
+    this.movieTitle = await this.sd.get("movieTitle");
+    this.movieOverview = await this.sd.get("movieOverview");
   }
 
 
@@ -40,7 +55,10 @@ export class MovieDetailsPage implements OnInit {
     };
 
     let result = await this.mhs.get(options);
-    console.log(result.data)
+    this.cast = result.data.cast;
+    this.crew = result.data.crew;
+    console.log(this.crew);
+    
   }
 
 }
