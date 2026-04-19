@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-     {{movieTitle}}
+     {{storedMovieInfo.title}}
     </ion-title>
     <ion-buttons slot="end">
 
@@ -20,7 +20,7 @@
 <ion-content [fullscreen]="true">
 
   <ion-text color="dark">
-    <p>{{movieOverview}}</p>
+    <p>{{storedMovieInfo.overview}}</p>
   </ion-text>
   
   <ion-button size="large" color="primary" fill="outline">

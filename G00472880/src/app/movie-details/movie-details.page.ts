@@ -24,6 +24,7 @@ export class MovieDetailsPage  {
    }
 
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
+  storedMovieInfo : any;
   movieOverview : string ="";
   movieTitle : string = "";
   cast: any;
@@ -36,7 +37,7 @@ export class MovieDetailsPage  {
     this.cast = [];
     this.crew = [];
 
-    const id = await this.sd.get("movieID");
+    const id = await this.sd.get("selectedMovie");
     //console.log(id);
     await this.getMovieInfo();
     await this.getMovieDetails(id);
@@ -44,14 +45,13 @@ export class MovieDetailsPage  {
   }
 
  async getMovieInfo(){
-    this.movieTitle = await this.sd.get("movieTitle");
-    this.movieOverview = await this.sd.get("movieOverview");
+    this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
   }
 
 
   async getMovieDetails(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/movie/${id}/credits?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}/credits?api_key=${this.apiKey}`
     };
 
     let result = await this.mhs.get(options);

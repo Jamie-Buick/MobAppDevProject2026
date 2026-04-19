@@ -74,13 +74,18 @@ link: any;
     
   }
  
-  getMovieInfo(id : string, title: string, overview : string) {
-    //console.log(id);
-    this.saveMovieID(id);
-    this.saveMovieTitle(title);
-    this.saveMovieOverview(overview);
+  async getMovieInfo(id : string, title: string, overview : string) {
+    
+  const movieObj = {
+    id: id,
+    title: title,
+    overview: overview
+  };
+
+    await this.sd.set("selectedMovie", JSON.stringify(movieObj));
   }
 
+  /*
   saveMovieID(id : string) {
     this.sd.set("movieID", id );
   }
@@ -92,7 +97,7 @@ link: any;
   saveMovieOverview(overview : string) {
     this.sd.set("movieOverview", overview )
   }
-
+*/
 
 
   // Word limit for overview on the cards to help keep card height similar.
