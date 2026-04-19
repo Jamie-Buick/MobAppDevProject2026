@@ -9,6 +9,7 @@ import {search, close, heart, trashBin } from 'ionicons/icons'; // Import the sp
 
 import { MyHttp } from '../services/http';
 import { HttpOptions } from '@capacitor/core';
+import { StoredData } from '../services/stored-data';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +19,7 @@ import { HttpOptions } from '@capacitor/core';
 })
 export class HomePage {
 link: any;
-  constructor(private mhs:MyHttp) {
+  constructor(private mhs:MyHttp, private sd: StoredData) {
     addIcons({ heart, trashBin, search, close });
   }
 
@@ -42,7 +43,7 @@ link: any;
     this.trendingMovies = result.data.results;
    // console.log(options.url);
    // console.log(result.data);
-    console.log(this.trendingMovies);
+   // console.log(this.trendingMovies);
   
   }
   
@@ -76,10 +77,12 @@ link: any;
   }
  
   getMovieID(id : string) {
-    console.log(id);
+    //console.log(id);
+    this.saveMovieID(id);
   }
 
-  saveMovieID() {
+  saveMovieID(id : string) {
+    this.sd.set("movieID", id )
 
   }
 
