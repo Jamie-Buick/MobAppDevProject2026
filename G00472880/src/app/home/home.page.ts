@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { addIcons } from 'ionicons'; // Required to register icons
-import {search, close, heart, trashBin, home } from 'ionicons/icons'; // Import the specific icon
+import {search, close, heart, trashBin } from 'ionicons/icons'; // Import the specific icon
 
 import { MyHttp } from '../services/http';
 import { HttpOptions } from '@capacitor/core';
