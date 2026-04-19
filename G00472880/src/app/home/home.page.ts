@@ -43,7 +43,7 @@ link: any;
     this.trendingMovies = result.data.results;
    // console.log(options.url);
    // console.log(result.data);
-    console.log(this.trendingMovies);
+    //console.log(this.trendingMovies);
   
   }
   
@@ -54,7 +54,7 @@ link: any;
     console.log("Input value:", this.userInput);
     if ( (this.userInput.trim() !== "" ) ) { // handles empty search or a whitespace search
 
-      console.log(this.userInput);
+      //console.log(this.userInput);
       this.title = this.userInput;
   
       const options: HttpOptions = {

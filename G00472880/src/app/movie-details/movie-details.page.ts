@@ -19,21 +19,19 @@ import { HttpOptions } from '@capacitor/core';
 })
 export class MovieDetailsPage  {
 
-  constructor(private mhs:MyHttp, private sd: StoredData) {
+  constructor(private mhs:MyHttp, private sd: StoredData ) {
     addIcons({  home, heart });
+    
    }
 
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
-  storedMovieInfo : any;
-  movieOverview : string ="";
-  movieTitle : string = "";
+  storedMovieInfo : any = {}; // Setting this to empty object stopped errors with rendering before sd got movieInfo
   cast: any;
   crew : any;
 
 
   async ionViewWillEnter() {
-    this.movieOverview ="";
-    this.movieTitle = "";
+
     this.cast = [];
     this.crew = [];
 
@@ -46,6 +44,9 @@ export class MovieDetailsPage  {
 
  async getMovieInfo(){
     this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
+    console.log(this.storedMovieInfo);
+    console.log(this.storedMovieInfo.title);
+
   }
 
 
@@ -57,7 +58,7 @@ export class MovieDetailsPage  {
     let result = await this.mhs.get(options);
     this.cast = result.data.cast;
     this.crew = result.data.crew;
-    console.log(this.crew);
+   // console.log(this.crew);
     
   }
 
