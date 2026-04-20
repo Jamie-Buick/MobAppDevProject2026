@@ -26,7 +26,7 @@ export class DetailsPage  {
   id : any;
   personProfile: any = {};
 
-  imageErrorMessage:boolean = true;
+  
 
   async ionViewWillEnter() {
     this.id = await this.getPersonID();
@@ -46,15 +46,11 @@ export class DetailsPage  {
     let result = await this.mhs.get(options);
     this.personProfile = result.data;
 
-    this.imageErrorMessage = false;
-    //console.log(this.personProfile.name);
+   //console.log(this.personProfile.name);
 
   }
 
 
-  imageError() {
-    this.imageErrorMessage = false;
 
-  }
 
 }
