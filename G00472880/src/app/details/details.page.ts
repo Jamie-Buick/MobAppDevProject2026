@@ -1,26 +1,28 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList } from '@ionic/angular/standalone';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-details',
   templateUrl: './details.page.html',
   styleUrls: ['./details.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList]
 })
-export class DetailsPage implements OnInit {
+export class DetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData) { }
 
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
   id : any;
+  personProfile: any = {};
 
-  async ngOnInit() {
+  async ionViewWillEnter() {
     this.id = await this.getPersonID();
     await this.getPersonDetails(this.id);
     console.log(this.id);
@@ -36,10 +38,12 @@ export class DetailsPage implements OnInit {
     };
 
     let result = await this.mhs.get(options);
-    console.log(result.data);
+    this.personProfile = result.data;
+
+    //console.log(this.personProfile.name);
+
+    
     
   }
-
-
 
 }
