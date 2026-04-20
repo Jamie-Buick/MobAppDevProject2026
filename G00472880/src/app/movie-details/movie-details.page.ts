@@ -44,11 +44,10 @@ export class MovieDetailsPage  {
 
  async getMovieInfo(){
     this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
-    console.log(this.storedMovieInfo);
-    console.log(this.storedMovieInfo.title);
+    //console.log(this.storedMovieInfo);
+    //console.log(this.storedMovieInfo.title);
 
   }
-
 
   async getMovieDetails(id: string) {
     const options: HttpOptions = {
@@ -61,5 +60,10 @@ export class MovieDetailsPage  {
    // console.log(this.crew);
     
   }
+
+  async savePersonID(id : string) {
+    await this.sd.set("selectedPerson", id);
+  }
+    
 
 }

@@ -18,4 +18,8 @@ export const routes: Routes = [
     path: 'fav-movies',
     loadComponent: () => import('./fav-movies/fav-movies.page').then( m => m.FavMoviesPage)
   },
+  {
+    path: 'details',
+    loadComponent: () => import('./details/details.page').then( m => m.DetailsPage)
+  },
 ];

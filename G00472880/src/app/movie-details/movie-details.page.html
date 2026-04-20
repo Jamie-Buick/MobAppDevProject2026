@@ -29,7 +29,7 @@
   </ion-button>
 
   <h1>Cast</h1>
-  <ion-card [routerLink]="['/movie-details']"  *ngFor="let actor of cast" >
+  <ion-card [routerLink]="['/details']" (click)="savePersonID(actor.id)" *ngFor="let actor of cast" >
     <img src="https://image.tmdb.org/t/p/w200/{{actor.profile_path}}" /> 
     <ion-card-header>
       <ion-card-title>{{actor.character}}</ion-card-title>
@@ -38,7 +38,7 @@
   </ion-card>  
 
   <h1>Crew</h1>
-  <ion-card [routerLink]="['/movie-details']"  *ngFor="let member of crew" >
+  <ion-card [routerLink]="['/details']"  *ngFor="let member of crew" >
     <img src="https://image.tmdb.org/t/p/w200/{{member.profile_path}}" /> 
     <ion-card-header>
       <ion-card-title>{{member.job}}</ion-card-title>
