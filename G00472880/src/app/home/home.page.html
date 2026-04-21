@@ -7,6 +7,9 @@
       <ion-button [routerLink]="['/fav-movies']">
         <ion-icon  slot="icon-only" color="danger" name="heart"></ion-icon>
       </ion-button>
+      <ion-button [routerLink]="['/watch-later']">
+        <ion-icon  slot="icon-only" color="dark" name="bookmarks"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -14,7 +17,7 @@
 
 <ion-content [fullscreen]="true">
   <ion-input placeholder="Search Movies" [(ngModel)]="userInput" (keyup.enter)="getUserInput()" [clearInput]="true" clear-input-icon="trash-bin" ></ion-input>
-  <ion-button  (click)="getUserInput()" >SEARCH</ion-button>
+  <ion-button  (click)="getUserInput()">SEARCH</ion-button>
 
   <ion-text color="dark">
     <h1>{{title}} Movies</h1>

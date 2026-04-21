@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { addIcons } from 'ionicons'; // Required to register icons
-import {search, close, heart, trashBin } from 'ionicons/icons'; // Import the specific icon
+import {search, close, heart, trashBin, bookmark, bookmarks } from 'ionicons/icons'; // Import the specific icon
 
 import { MyHttp } from '../services/http';
 import { HttpOptions } from '@capacitor/core';
@@ -20,7 +20,7 @@ import { StoredData } from '../services/stored-data';
 export class HomePage {
 link: any;
   constructor(private mhs:MyHttp, private sd: StoredData) {
-    addIcons({ heart, trashBin, search, close });
+    addIcons({ heart, bookmarks, trashBin, search, close });
   }
 
   trendingMovies: any;

@@ -22,4 +22,8 @@ export const routes: Routes = [
     path: 'details',
     loadComponent: () => import('./details/details.page').then( m => m.DetailsPage)
   },
+  {
+    path: 'watch-later',
+    loadComponent: () => import('./watch-later/watch-later.page').then( m => m.WatchLaterPage)
+  },
 ];
