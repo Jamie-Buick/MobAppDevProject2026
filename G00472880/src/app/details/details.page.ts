@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg, IonThumbnail } from '@ionic/angular/standalone';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
@@ -14,7 +14,7 @@ import { addIcons } from 'ionicons';
   templateUrl: './details.page.html',
   styleUrls: ['./details.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg, IonThumbnail]
 })
 export class DetailsPage  {
 
@@ -25,6 +25,8 @@ export class DetailsPage  {
   apiKey: string = "bead92a6fcc964dda655b484b7534707";
   id : any;
   personProfile: any = {};
+  otherMoviesCast: any = [];
+  otherMoviesCrew: any = [];
 
   
 
@@ -58,8 +60,9 @@ export class DetailsPage  {
 
 
     let result = await this.mhs.get(options);
-  
-    console.log(result.data);
+    this.otherMoviesCast = result.data.cast;
+    this.otherMoviesCrew = result.data.crew;
+    console.log(this.otherMoviesCast );
   }
 
 

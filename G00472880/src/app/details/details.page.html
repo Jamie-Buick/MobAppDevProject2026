@@ -20,9 +20,8 @@
 <ion-content [fullscreen]="true">
 
   <ion-card>
-    <img  src="https://image.tmdb.org/t/p/w200/{{personProfile.profile_path}}" />
+    <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{personProfile.profile_path}}" />
   
-
     <ion-item lines="full">
       <ion-label>
         <h2>{{ personProfile?.name }}</h2>
@@ -37,9 +36,40 @@
     <ion-card-content>
       <p>{{personProfile.biography}}</p>
     </ion-card-content>
-  
   </ion-card>
 
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Appeared in</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let cast of otherMoviesCast">
+          <ion-thumbnail slot="end">
+            <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{cast.poster_path}}" />
+          </ion-thumbnail>
+          <ion-label>{{cast.title}}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crew in</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let crew of otherMoviesCrew"  >
+          <ion-thumbnail slot="end">
+            <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{crew.poster_path}}" />
+          </ion-thumbnail>
+          <ion-label>{{crew.title}}</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
 
 
 
