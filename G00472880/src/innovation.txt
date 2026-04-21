@@ -1,0 +1,2 @@
+1. Hidden API key in enviroment file, keeps it off github
+2. Watch later list, user adds movies they want to watch later.
