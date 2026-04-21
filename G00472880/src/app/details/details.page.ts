@@ -31,7 +31,8 @@ export class DetailsPage  {
   async ionViewWillEnter() {
     this.id = await this.getPersonID();
     await this.getPersonDetails(this.id);
-    console.log(this.id);
+    await this. getPersonCredits(this.id);
+    //console.log(this.id);
   }
 
   async getPersonID(){
@@ -47,7 +48,18 @@ export class DetailsPage  {
     this.personProfile = result.data;
 
    //console.log(this.personProfile.name);
+  }
 
+  
+  async getPersonCredits(id: string) {
+    const options: HttpOptions = {
+      url: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${this.apiKey}`
+    };
+
+
+    let result = await this.mhs.get(options);
+  
+    console.log(result.data);
   }
 
 
