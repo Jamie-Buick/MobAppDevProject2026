@@ -17,6 +17,9 @@ log.txt
 /.versions
 /coverage
 
+# API Keys and Secrets
+src/environments/environment.ts
+
 # Ionic
 /.ionic
 /www

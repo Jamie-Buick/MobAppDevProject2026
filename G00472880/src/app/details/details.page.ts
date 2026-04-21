@@ -22,7 +22,6 @@ export class DetailsPage  {
     addIcons({ home, heart });
   }
 
-  apiKey: string = "bead92a6fcc964dda655b484b7534707";
   id : any;
   personProfile: any = {};
   otherMoviesCast: any = [];
@@ -43,7 +42,7 @@ export class DetailsPage  {
 
   async getPersonDetails(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/person/${id}?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/person/${id}?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
@@ -54,7 +53,7 @@ export class DetailsPage  {
   
   async getPersonCredits(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
@@ -72,7 +71,7 @@ export class DetailsPage  {
     };
   
       await this.sd.set("selectedMovie", JSON.stringify(movieObj));
-    }
+  }
 
 
 

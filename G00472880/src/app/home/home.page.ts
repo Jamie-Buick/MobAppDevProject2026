@@ -23,7 +23,6 @@ link: any;
     addIcons({ heart, trashBin, search, close });
   }
 
-  apiKey: string = "bead92a6fcc964dda655b484b7534707";
   trendingMovies: any;
   title: string = "Today's Trending";
   userInput : string = "";
@@ -36,7 +35,7 @@ link: any;
   async getTrendingMovies() {
     
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/trending/movie/day?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
@@ -58,7 +57,7 @@ link: any;
       this.title = this.userInput;
   
       const options: HttpOptions = {
-        url: `https://api.themoviedb.org/3/search/movie?query=${this.userInput}&api_key=${this.apiKey}`
+        url: `https://api.themoviedb.org/3/search/movie?query=${this.userInput}&api_key=${this.mhs.key}`
       };
   
       let result = await this.mhs.get(options);
@@ -84,20 +83,6 @@ link: any;
 
     await this.sd.set("selectedMovie", JSON.stringify(movieObj));
   }
-
-  /*
-  saveMovieID(id : string) {
-    this.sd.set("movieID", id );
-  }
-
-  saveMovieTitle(title : string) {
-    this.sd.set("movieTitle", title );
-  }
-
-  saveMovieOverview(overview : string) {
-    this.sd.set("movieOverview", overview )
-  }
-*/
 
 
   // Word limit for overview on the cards to help keep card height similar.

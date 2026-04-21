@@ -24,7 +24,6 @@ export class MovieDetailsPage  {
     
    }
 
-  apiKey: string = "bead92a6fcc964dda655b484b7534707";
   storedMovieInfo : any = {}; // Setting this to empty object stopped errors with rendering before sd got movieInfo
   cast: any;
   crew : any;
@@ -51,7 +50,7 @@ export class MovieDetailsPage  {
 
   async getMovieDetails(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}/credits?api_key=${this.apiKey}`
+      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}/credits?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
