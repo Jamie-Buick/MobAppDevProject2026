@@ -49,7 +49,6 @@ export class DetailsPage  {
     let result = await this.mhs.get(options);
     this.personProfile = result.data;
 
-   //console.log(this.personProfile.name);
   }
 
   
@@ -58,12 +57,22 @@ export class DetailsPage  {
       url: `https://api.themoviedb.org/3/person/${id}/movie_credits?api_key=${this.apiKey}`
     };
 
-
     let result = await this.mhs.get(options);
     this.otherMoviesCast = result.data.cast;
     this.otherMoviesCrew = result.data.crew;
-    console.log(this.otherMoviesCast );
+   
   }
+
+  async getMovieInfo(id : string, title: string, overview : string) {
+    
+    const movieObj = {
+      id: id,
+      title: title,
+      overview: overview
+    };
+  
+      await this.sd.set("selectedMovie", JSON.stringify(movieObj));
+    }
 
 
 

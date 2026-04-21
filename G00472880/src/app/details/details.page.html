@@ -45,7 +45,7 @@
     </ion-card-header>
     <ion-card-content>
       <ion-list>
-        <ion-item *ngFor="let cast of otherMoviesCast">
+        <ion-item *ngFor="let cast of otherMoviesCast" [routerLink]="['/movie-details']" (click)="getMovieInfo(cast.id, cast.title, cast.overview)">
           <ion-thumbnail slot="end">
             <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{cast.poster_path}}" />
           </ion-thumbnail>
@@ -61,7 +61,7 @@
     </ion-card-header>
     <ion-card-content>
       <ion-list>
-        <ion-item *ngFor="let crew of otherMoviesCrew"  >
+        <ion-item *ngFor="let crew of otherMoviesCrew" [routerLink]="['/movie-details']" (click)="getMovieInfo(crew.id, crew.title, crew.overview)" >
           <ion-thumbnail slot="end">
             <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{crew.poster_path}}" />
           </ion-thumbnail>
