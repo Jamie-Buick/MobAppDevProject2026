@@ -35,7 +35,6 @@ export class MovieDetailsPage  {
     this.crew = [];
 
     const id = await this.sd.get("selectedMovie");
-    //console.log(id);
     await this.getMovieInfo();
     await this.getMovieDetails(id);
  
@@ -43,9 +42,6 @@ export class MovieDetailsPage  {
 
  async getMovieInfo(){
     this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
-    //console.log(this.storedMovieInfo);
-    //console.log(this.storedMovieInfo.title);
-
   }
 
   async getMovieDetails(id: string) {
@@ -56,8 +52,6 @@ export class MovieDetailsPage  {
     let result = await this.mhs.get(options);
     this.cast = result.data.cast;
     this.crew = result.data.crew;
-   // console.log(this.crew);
-    
   }
 
   async savePersonID(id : string) {
