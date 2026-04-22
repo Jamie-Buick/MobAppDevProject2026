@@ -8,6 +8,7 @@ import { home, heart } from 'ionicons/icons';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
+import { FavList } from '../services/fav-list';
 
 
 @Component({
@@ -19,7 +20,7 @@ import { HttpOptions } from '@capacitor/core';
 })
 export class MovieDetailsPage  {
 
-  constructor(private mhs:MyHttp, private sd: StoredData ) {
+  constructor(private mhs:MyHttp, private sd: StoredData, private fl : FavList ) {
     addIcons({  home, heart });
     
    }
@@ -57,6 +58,12 @@ export class MovieDetailsPage  {
   async savePersonID(id : string) {
     await this.sd.set("selectedPerson", id);
   }
+
+
+  async favButtonClicked(movieInfo : any) {
+    this.fl.toggleFavList(movieInfo);
+  }
+
     
 
 }

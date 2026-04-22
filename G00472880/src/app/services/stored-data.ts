@@ -21,4 +21,7 @@ export class StoredData {
   async get(key:string){
     return await this.storage.get(key);
   }
+
+  
+
 }

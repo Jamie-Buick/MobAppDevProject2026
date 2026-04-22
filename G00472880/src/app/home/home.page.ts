@@ -50,7 +50,7 @@ link: any;
 
   // Get the searched movie if the input is not empty
   async getUserInput() {
-    console.log("Input value:", this.userInput);
+    //console.log("Input value:", this.userInput);
     if ( (this.userInput.trim() !== "" ) ) { // handles empty search or a whitespace search
 
       //console.log(this.userInput);

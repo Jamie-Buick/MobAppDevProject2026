@@ -23,7 +23,7 @@
     <p>{{storedMovieInfo.overview}}</p>
   </ion-text>
   
-  <ion-button [routerLink]="['/fav-movies']" size="large" color="primary" fill="outline" >
+  <ion-button [routerLink]="['/fav-movies']" (click)="favButtonClicked(storedMovieInfo)"  size="large" color="primary" fill="outline" >
     <ion-icon slot="start"  name="heart"></ion-icon>
     ADD TO FAVOURITES
   </ion-button>
