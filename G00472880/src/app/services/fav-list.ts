@@ -7,25 +7,32 @@ import { StoredData } from '../services/stored-data';
 export class FavList {
 
   constructor(private sd: StoredData) {
-    this.getFavList();
+    this.init();
+    //this.favMovieList = this.getFavList(); 
   }
   
-  favMovieList : any = [];
+  favMovieList : any ;
+
+  async init() {
+    this.favMovieList = await this.getFavList() || [];
+  }
 
   // Get the stored object and add to a local / temp version of that object.
   async getFavList(){
 
-    const data = await this.sd.get("favMovieList");
-    this.favMovieList = JSON.parse(data || "[]");
+    const favMovieList = await this.sd.get("favMovieList");
+   // this.favMovieList = JSON.parse(data || "[]");
 
    // this.favMovieList = JSON.parse(await this.sd.get("favMovieList"));
- 
+    //console.log(favMovieList);
+    return favMovieList;
     
   }
 
+  // Only called if the the fav button is clicked.
   // Logic for if the movie exists in the list or not. Add or remove from local array here.
   toggleFavList(movieInfo : any){
-    console.log(movieInfo.id);
+    //console.log(movieInfo.id);
 
     const favMovieInfo = {
       id: movieInfo.id,
@@ -35,10 +42,10 @@ export class FavList {
   
     const index = this.favMovieList.findIndex((m: any) => m.id === movieInfo.id);
     if (index === -1) {
-      console.log("Not found, adding to favorites");
+      //console.log("Not found, adding to favorites");
       this.favMovieList.push(favMovieInfo);
     } else {
-      console.log("Found, removing from favorites");
+      //console.log("Found, removing from favorites");
       this.favMovieList.splice(index, 1);
     }
   

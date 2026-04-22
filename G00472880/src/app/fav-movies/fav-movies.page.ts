@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { home } from 'ionicons/icons';
+import { FavList } from '../services/fav-list';
 
 @Component({
   selector: 'app-fav-movies',
@@ -13,13 +14,16 @@ import { home } from 'ionicons/icons';
   standalone: true,
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent]
 })
-export class FavMoviesPage implements OnInit {
+export class FavMoviesPage  {
 
-  constructor() { 
+  constructor(private fl : FavList) { 
     addIcons({  home });
-}
+  }
 
-  ngOnInit() {
+  favMovies : any = [];
+
+  async ionViewWillEnter() {
+    this.favMovies = await this.fl.getFavList();
   }
 
 }

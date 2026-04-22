@@ -13,12 +13,11 @@
 
 <ion-content [fullscreen]="true">
 
-<!--   <ion-card *ngFor="let result of trendingMovies" >
-    <img src="https://image.tmdb.org/t/p/w200/{{result.poster_path}}" />
+<ion-card *ngFor="let movie of favMovies" >
+    <img src="https://image.tmdb.org/t/p/w200/{{movie.posterPath}}" />
     <ion-card-header>
-      <ion-card-title>{{result.original_title}}</ion-card-title>
+      <ion-card-title>{{movie.title}}</ion-card-title>
     </ion-card-header>
-    <ion-card-content>{{ overviewWordLimit(result.overview, 150) }}</ion-card-content>
-  </ion-card> -->
+  </ion-card> 
 
 </ion-content>
