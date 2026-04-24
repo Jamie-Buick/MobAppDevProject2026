@@ -6,6 +6,7 @@ import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, Ion
 import { addIcons } from 'ionicons';
 import { home } from 'ionicons/icons';
 import { FavList } from '../services/fav-list';
+import { StoredData } from '../services/stored-data';
 
 @Component({
   selector: 'app-fav-movies',
@@ -16,7 +17,7 @@ import { FavList } from '../services/fav-list';
 })
 export class FavMoviesPage  {
 
-  constructor(private fl : FavList) { 
+  constructor(private fl : FavList, private sd: StoredData) { 
     addIcons({  home });
   }
 
@@ -25,6 +26,15 @@ export class FavMoviesPage  {
   async ionViewWillEnter() {
     this.favMovies = await this.fl.getFavList();
   }
+
+  async setMovieID(id : string) {
+    const movieObj = {
+      id: id,
+    };
+
+    await this.sd.set("selectedMovie", JSON.stringify(movieObj));
+  }
+
 
   
 

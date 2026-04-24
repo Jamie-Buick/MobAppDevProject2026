@@ -74,10 +74,9 @@ link: any;
   }
  
   async setMovieID(id : string) {
-    
-  const movieObj = {
-    id: id,
-  };
+    const movieObj = {
+      id: id,
+    };
 
     await this.sd.set("selectedMovie", JSON.stringify(movieObj));
   }

@@ -14,7 +14,6 @@
 <ion-content [fullscreen]="true">
   
   
-  (click)="getMovieInfo(result.id, result.title, result.overview, result.poster_path)"
 
 
 <ion-card *ngFor="let movie of favMovies" >
@@ -24,7 +23,7 @@
     </ion-card-header>
 
     <ion-card-content>
-      <ion-button size="small" [routerLink]="['/movie-details'] ">DETAILS</ion-button>
+      <ion-button size="small" [routerLink]="['/movie-details']" (click)="setMovieID(movie.id)">DETAILS</ion-button>
     </ion-card-content>
   
 
