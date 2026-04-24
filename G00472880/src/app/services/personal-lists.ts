@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { StoredData } from '../services/stored-data';
+import { StoredData } from './stored-data';
 
 @Injectable({
   providedIn: 'root',
 })
-export class FavList {
+export class PersonalLists {
 
   constructor(private sd: StoredData) {
     this.init();

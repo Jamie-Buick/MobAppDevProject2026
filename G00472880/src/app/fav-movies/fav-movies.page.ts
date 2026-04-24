@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { home } from 'ionicons/icons';
-import { FavList } from '../services/fav-list';
+import { PersonalLists } from '../services/personal-lists';
 import { StoredData } from '../services/stored-data';
 
 @Component({
@@ -17,14 +17,14 @@ import { StoredData } from '../services/stored-data';
 })
 export class FavMoviesPage  {
 
-  constructor(private fl : FavList, private sd: StoredData) { 
+  constructor(private pl : PersonalLists, private sd: StoredData) { 
     addIcons({  home });
   }
 
   favMovies : any;;
 
   async ionViewWillEnter() {
-    this.favMovies = await this.fl.getFavList();
+    this.favMovies = await this.pl.getFavList();
   }
 
   async setMovieID(id : string) {
