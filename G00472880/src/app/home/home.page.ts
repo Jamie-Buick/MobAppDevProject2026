@@ -73,7 +73,7 @@ link: any;
     
   }
  
-  async getMovieInfo(id : string) {
+  async setMovieID(id : string) {
     
   const movieObj = {
     id: id,

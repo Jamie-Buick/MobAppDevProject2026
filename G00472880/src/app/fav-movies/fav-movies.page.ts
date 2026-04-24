@@ -26,4 +26,6 @@ export class FavMoviesPage  {
     this.favMovies = await this.fl.getFavList();
   }
 
+  
+
 }

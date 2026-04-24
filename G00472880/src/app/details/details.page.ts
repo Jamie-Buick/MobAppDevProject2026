@@ -62,15 +62,13 @@ export class DetailsPage  {
    
   }
 
-  async getMovieInfo(id : string, title: string, overview : string) {
+  async setMovieID(id : string) {
     
     const movieObj = {
       id: id,
-      title: title,
-      overview: overview
+
     };
-  
-      await this.sd.set("selectedMovie", JSON.stringify(movieObj));
+    await this.sd.set("selectedMovie", JSON.stringify(movieObj));
   }
 
 
