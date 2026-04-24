@@ -28,6 +28,12 @@
     {{isFavourite ? 'REMOVE FROM FAVOURITES' : 'ADD TO FAVOURITES'}}
   </ion-button>
 
+  <ion-button [routerLink]="['/watch-later']" (click)="watchLaterButtonClicked()"  size="large" color="primary" [fill]="isWatchLater ? 'solid' : 'outline'"> 
+    <ion-icon slot="start" name="eye"></ion-icon>
+    {{isWatchLater ? 'REMOVE FROM WATCH LIST' : 'ADD TO WATCH LIST'}}
+  </ion-button>
+
+
   <h1>Cast</h1>
   <ion-card [routerLink]="['/details']" (click)="savePersonID(actor.id)" *ngFor="let actor of cast" >
     <img alt="No image"  src="https://image.tmdb.org/t/p/w200/{{actor.profile_path}}" /> 

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { home, heart } from 'ionicons/icons';
+import { home, heart, eye, eyeOutline } from 'ionicons/icons';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
@@ -21,7 +21,7 @@ import { PersonalLists } from '../services/personal-lists';
 export class MovieDetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData, private pl : PersonalLists ) {
-    addIcons({  home, heart });
+    addIcons({  home, heart, eye });
     
    }
 
@@ -36,7 +36,7 @@ export class MovieDetailsPage  {
   crew : any;
 
   isFavourite : boolean = false;
-
+  isWatchLater : boolean = false;
 
 
   async ionViewWillEnter() {
@@ -54,7 +54,9 @@ export class MovieDetailsPage  {
     await this.getMovieInfo();
     await this.getMovieCredits(id);
     await this.getMovieDetails(id);
+
     this.isFavourite = this.pl.checkFavList( id );
+    this.isWatchLater = this.pl.checkWatchLaterList( id );
     
  
   }
@@ -96,8 +98,11 @@ export class MovieDetailsPage  {
 
 
   async favButtonClicked() {
+    this.pl.toggleList("favMovieList", this.storedMovieInfo.id, this.title, this.posterPath );
+  }
 
-    this.pl.toggleFavList( this.storedMovieInfo.id, this.title, this.posterPath );
+  async watchLaterButtonClicked() {
+    this.pl.toggleList("watchLaterList", this.storedMovieInfo.id, this.title, this.posterPath );
   }
 
   

@@ -4,9 +4,31 @@
       Watch Later
     </ion-title>
     <ion-buttons slot="end">
-      <ion-button [routerLink]="['/fav-movies']">
-        <ion-icon  slot="icon-only" color="danger" name="heart"></ion-icon>
+      <ion-button [routerLink]="['/home']">
+        <ion-icon  slot="icon-only" color="dark" name="home"></ion-icon>
       </ion-button>
+
+      <ion-button [routerLink]="['/fav-movies']">
+        <ion-icon  slot="icon-only" color="danger" name="heart"></ion-icon> 
+      </ion-button>
+
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card *ngFor="let movie of watchLater" >
+      <img src="https://image.tmdb.org/t/p/w200/{{movie.posterPath}}" />
+      <ion-card-header>
+        <ion-card-title>{{movie.title}}</ion-card-title>   
+      </ion-card-header>
+  
+      <ion-card-content>
+        <ion-button size="small" [routerLink]="['/movie-details']" (click)="setMovieID(movie.id)">DETAILS</ion-button>
+      </ion-card-content>
+    
+  
+  </ion-card> 
+  
+</ion-content>
