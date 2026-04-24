@@ -31,16 +31,18 @@ export class FavList {
 
   // Only called if the the fav button is clicked.
   // Logic for if the movie exists in the list or not. Add or remove from local array here.
-  toggleFavList(movieInfo : any){
+  toggleFavList(id : string, title: string, poster: string){
     //console.log(movieInfo.id);
 
+
+    
     const favMovieInfo = {
-      id: movieInfo.id,
-      title: movieInfo.title,
-      posterPath: movieInfo.posterPath
+      id: id,
+      title: title,
+      posterPath: poster
     };
   
-    const index = this.favMovieList.findIndex((m: any) => m.id === movieInfo.id);
+    const index = this.favMovieList.findIndex((m: any) => m.id === favMovieInfo.id);
     if (index === -1) {
       //console.log("Not found, adding to favorites");
       this.favMovieList.push(favMovieInfo);

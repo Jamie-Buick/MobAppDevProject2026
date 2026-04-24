@@ -21,7 +21,7 @@ export class FavMoviesPage  {
     addIcons({  home });
   }
 
-  favMovies : any = [];
+  favMovies : any;;
 
   async ionViewWillEnter() {
     this.favMovies = await this.fl.getFavList();

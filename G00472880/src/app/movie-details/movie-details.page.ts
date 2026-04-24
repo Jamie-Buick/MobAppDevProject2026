@@ -27,8 +27,10 @@ export class MovieDetailsPage  {
 
   storedMovieInfo : any = {}; // Setting this to empty object stopped errors with rendering before sd got movieInfo
   
+  movieInfo : any = {};
   overview : string = "";
   title : string = "";
+  posterPath : string = "";
 
   cast: any;
   crew : any;
@@ -39,6 +41,7 @@ export class MovieDetailsPage  {
 
     this.overview = ""; 
     this.title = ""; 
+    this.posterPath = "";
 
 
     this.cast = [];
@@ -62,8 +65,10 @@ export class MovieDetailsPage  {
     };
 
     let result = await this.mhs.get(options);
+    
     this.title = result.data.title;
     this.overview = result.data.overview;
+    this.posterPath = result.data.poster_path;
     
 
     console.log(result.data);
@@ -85,8 +90,9 @@ export class MovieDetailsPage  {
   }
 
 
-  async favButtonClicked(movieInfo : any) {
-    this.fl.toggleFavList(movieInfo);
+  async favButtonClicked() {
+
+    this.fl.toggleFavList( this.storedMovieInfo.id, this.title, this.posterPath );
   }
 
     
