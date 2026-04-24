@@ -27,8 +27,7 @@ export class FavList {
   // Need a function that just checks for the presence of a movie in the list.
   checkFavList(id : string) : boolean{
 
-    const parsedID = JSON.parse(id);
-
+    const parsedID = JSON.parse(id); // Need to get a number
     const index = this.favMovieList.findIndex((m: any) => m.id == parsedID.id);
    
     if (index === -1) {
