@@ -35,6 +35,8 @@ export class MovieDetailsPage  {
   cast: any;
   crew : any;
 
+  isFavourite : boolean = false;
+
 
 
   async ionViewWillEnter() {
@@ -52,7 +54,7 @@ export class MovieDetailsPage  {
     await this.getMovieInfo();
     await this.getMovieCredits(id);
     await this.getMovieDetails(id);
-    console.log(this.pl.checkFavList( id ));
+    this.isFavourite = this.pl.checkFavList( id );
     
  
   }

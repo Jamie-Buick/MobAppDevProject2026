@@ -23,9 +23,9 @@
     <p>{{overview}}</p>
   </ion-text>
   
-  <ion-button [routerLink]="['/fav-movies']" (click)="favButtonClicked()"  size="large" color="primary" fill="outline" >
+  <ion-button [routerLink]="['/fav-movies']" (click)="favButtonClicked()"  size="large" color="primary" [fill]="isFavourite ? 'solid' : 'outline'"> 
     <ion-icon slot="start"  name="heart"></ion-icon>
-    ADD TO FAVOURITES
+    {{isFavourite ? 'REMOVE FROM FAVOURITES' : 'ADD TO FAVOURITES'}}
   </ion-button>
 
   <h1>Cast</h1>
