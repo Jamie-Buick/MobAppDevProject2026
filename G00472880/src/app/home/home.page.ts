@@ -23,7 +23,7 @@ link: any;
     addIcons({ heart, heartOutline, bookmarks, trashBin, search, close });
   }
 
-  trendingMovies: any;
+  movies: any;
   title: string = "Today's Trending";
   userInput : string = "";
 
@@ -39,7 +39,7 @@ link: any;
     };
 
     let result = await this.mhs.get(options);
-    this.trendingMovies = result.data.results;
+    this.movies = result.data.results;
    // console.log(options.url);
    // console.log(result.data);
     //console.log(this.trendingMovies);
@@ -61,7 +61,7 @@ link: any;
       };
   
       let result = await this.mhs.get(options);
-      this.trendingMovies = result.data.results;
+      this.movies = result.data.results;
       
      // console.log(options.url);
      // console.log(result.data);
@@ -73,13 +73,10 @@ link: any;
     
   }
  
-  async getMovieInfo(id : string, title: string, overview : string, posterPath: string) {
+  async getMovieInfo(id : string) {
     
   const movieObj = {
     id: id,
-    title: title,
-    overview: overview,
-    posterPath : posterPath
   };
 
     await this.sd.set("selectedMovie", JSON.stringify(movieObj));

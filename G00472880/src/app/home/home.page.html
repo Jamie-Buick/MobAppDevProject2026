@@ -23,7 +23,7 @@
     <h1>{{title}} Movies</h1>
   </ion-text>
 
-  <ion-card [routerLink]="['/movie-details']" (click)="getMovieInfo(result.id, result.title, result.overview, result.poster_path)" *ngFor="let result of trendingMovies" >
+  <ion-card [routerLink]="['/movie-details']" (click)="getMovieInfo(result.id)" *ngFor="let result of movies" >
     <img alt="No image" src="https://image.tmdb.org/t/p/w200/{{result.poster_path}}" />
     <ion-card-header>
       <ion-card-title>{{result.original_title}}</ion-card-title>

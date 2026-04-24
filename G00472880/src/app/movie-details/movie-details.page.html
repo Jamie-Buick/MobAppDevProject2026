@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      {{storedMovieInfo.title}}
+      {{title}}
     </ion-title>
     <ion-buttons slot="end">
 
@@ -20,7 +20,7 @@
 <ion-content [fullscreen]="true">
 
   <ion-text color="dark">
-    <p>{{storedMovieInfo.overview}}</p>
+    <p>{{overview}}</p>
   </ion-text>
   
   <ion-button [routerLink]="['/fav-movies']" (click)="favButtonClicked(storedMovieInfo)"  size="large" color="primary" fill="outline" >

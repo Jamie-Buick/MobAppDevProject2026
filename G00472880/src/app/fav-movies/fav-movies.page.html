@@ -12,12 +12,22 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  
+  
+  (click)="getMovieInfo(result.id, result.title, result.overview, result.poster_path)"
+
 
 <ion-card *ngFor="let movie of favMovies" >
     <img src="https://image.tmdb.org/t/p/w200/{{movie.posterPath}}" />
     <ion-card-header>
-      <ion-card-title>{{movie.title}}</ion-card-title>
+      <ion-card-title>{{movie.title}}</ion-card-title>   
     </ion-card-header>
-  </ion-card> 
+
+    <ion-card-content>
+      <ion-button size="small" [routerLink]="['/movie-details'] ">DETAILS</ion-button>
+    </ion-card-content>
+  
+
+</ion-card> 
 
 </ion-content>

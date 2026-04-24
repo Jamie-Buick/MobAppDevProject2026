@@ -26,17 +26,27 @@ export class MovieDetailsPage  {
    }
 
   storedMovieInfo : any = {}; // Setting this to empty object stopped errors with rendering before sd got movieInfo
+  
+  overview : string = "";
+  title : string = "";
+
   cast: any;
   crew : any;
 
 
+
   async ionViewWillEnter() {
+
+    this.overview = ""; 
+    this.title = ""; 
+
 
     this.cast = [];
     this.crew = [];
 
     const id = await this.sd.get("selectedMovie");
     await this.getMovieInfo();
+    await this.getMovieCredits(id);
     await this.getMovieDetails(id);
  
   }
@@ -45,7 +55,22 @@ export class MovieDetailsPage  {
     this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
   }
 
+  
   async getMovieDetails(id: string) {
+    const options: HttpOptions = {
+      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}?api_key=${this.mhs.key}`
+    };
+
+    let result = await this.mhs.get(options);
+    this.title = result.data.title;
+    this.overview = result.data.overview;
+    
+
+    console.log(result.data);
+
+  }
+
+  async getMovieCredits(id: string) {
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}/credits?api_key=${this.mhs.key}`
     };
