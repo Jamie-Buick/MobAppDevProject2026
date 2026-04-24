@@ -19,23 +19,34 @@ export class FavList {
 
   // Get the stored object and add to a local / temp version of that object.
   async getFavList(){
-
     const favMovieList = await this.sd.get("favMovieList");
-   // this.favMovieList = JSON.parse(data || "[]");
 
-   // this.favMovieList = JSON.parse(await this.sd.get("favMovieList"));
-    //console.log(favMovieList);
     return favMovieList;
-    
   }
+
+  // Need a function that just checks for the presence of a movie in the list.
+  checkFavList(id : string) : boolean{
+
+    const parsedID = JSON.parse(id);
+
+    const index = this.favMovieList.findIndex((m: any) => m.id == parsedID.id);
+   
+    if (index === -1) {
+
+      // The selectedMovie ID doesn't exsit in the fav list.
+      return false;
+    } else {
+      // The selectedMovie ID exists in the fav list.
+      return true;
+    } 
+  } 
+
 
   // Only called if the the fav button is clicked.
   // Logic for if the movie exists in the list or not. Add or remove from local array here.
   toggleFavList(id : string, title: string, poster: string){
     //console.log(movieInfo.id);
 
-
-    
     const favMovieInfo = {
       id: id,
       title: title,

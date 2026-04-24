@@ -48,9 +48,12 @@ export class MovieDetailsPage  {
     this.crew = [];
 
     const id = await this.sd.get("selectedMovie");
+    
     await this.getMovieInfo();
     await this.getMovieCredits(id);
     await this.getMovieDetails(id);
+    console.log(this.fl.checkFavList( id ));
+    
  
   }
 
@@ -94,6 +97,8 @@ export class MovieDetailsPage  {
 
     this.fl.toggleFavList( this.storedMovieInfo.id, this.title, this.posterPath );
   }
+
+  
 
     
 
