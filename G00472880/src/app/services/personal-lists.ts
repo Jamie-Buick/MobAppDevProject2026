@@ -36,8 +36,7 @@ export class PersonalLists {
   // Checks for the presence of a movie in the favourite list.
   checkFavList(id : string) : boolean{
 
-    const parsedID = JSON.parse(id); // Need to id as a number and not a string
-    const index = this.favMovieList.findIndex((m: any) => m.id == parsedID.id); // Get the index using findIndex of the ID within the stored list.
+    const index = this.favMovieList.findIndex((m: any) => m.id == id); // Get the index using findIndex of the ID within the stored list.
    
     if (index === -1) {
       // The selectedMovie ID doesn't exsit in the fav list. findIndex returns -1.
@@ -46,13 +45,13 @@ export class PersonalLists {
       // The selectedMovie ID exists in the fav list.
       return true;
     } 
+    
   } 
 
    // Checks for the presence of a movie in the watch later list.
   checkWatchLaterList(id : string) : boolean{
 
-    const parsedID = JSON.parse(id); // Need to id as a number and not a string
-    const index = this.watchLaterList.findIndex((m: any) => m.id == parsedID.id); // Get the index using findIndex of the ID within the stored list.
+    const index = this.watchLaterList.findIndex((m: any) => m.id == id); // Get the index using findIndex of the ID within the stored list.
    
     if (index === -1) {
       // The selectedMovie ID doesn't exsit in the fav list. findIndex returns -1.

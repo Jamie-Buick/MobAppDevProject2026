@@ -25,7 +25,6 @@ export class MovieDetailsPage  {
   }
 
   // Declaring and setting these variables as empty to stop errors with rendering before api returns anything.
-  storedMovieID: any = {}; 
   movieInfo : any = {}; 
   overview : string = "";
   title : string = "";
@@ -61,8 +60,10 @@ export class MovieDetailsPage  {
     await this.getMovieCredits(this.id);
     await this.getMovieDetails(this.id);
     await this.getMovieTrailer(this.id);
+    
+    console.log(this.id);
 
-    this.isFavourite = this.pl.checkFavList(this.id);
+    console.log(this.isFavourite = this.pl.checkFavList(this.id));
     this.isWatchLater = this.pl.checkWatchLaterList(this.id);
     
  
@@ -81,15 +82,10 @@ export class MovieDetailsPage  {
     );
 
     if (trailer) {
-      console.log(result.data.results);
       let trailerKey = trailer.key;
       this.youtubeLink = `https://youtube.com/watch?v=${trailerKey}`
 
-      console.log(trailerKey);
-      console.log(this.youtubeLink);
     }
-
-    //console.log(trailer);
 
   }
 
@@ -123,11 +119,11 @@ export class MovieDetailsPage  {
 
 
   async favButtonClicked() {
-    this.pl.toggleList("favMovieList", this.storedMovieID.id, this.title, this.posterPath );
+    this.pl.toggleList("favMovieList", this.id, this.title, this.posterPath );
   }
 
   async watchLaterButtonClicked() {
-    this.pl.toggleList("watchLaterList", this.storedMovieID.id, this.title, this.posterPath );
+    this.pl.toggleList("watchLaterList", this.id, this.title, this.posterPath );
   }
 
   
