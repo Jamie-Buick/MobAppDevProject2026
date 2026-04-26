@@ -26,16 +26,28 @@
   <ion-text color="dark">
     <p>{{overview}}</p>
   </ion-text>
-  
-  <ion-button [routerLink]="['/fav-movies']" (click)="favButtonClicked()"  size="large" color="primary" [fill]="isFavourite ? 'solid' : 'outline'"> 
-    <ion-icon slot="start"  name="heart"></ion-icon>
-    {{isFavourite ? 'REMOVE FROM FAVOURITES' : 'ADD TO FAVOURITES'}}
-  </ion-button>
 
-  <ion-button [routerLink]="['/watch-later']" (click)="watchLaterButtonClicked()"  size="large" color="primary" [fill]="isWatchLater ? 'solid' : 'outline'"> 
-    <ion-icon slot="start" name="eye"></ion-icon>
-    {{isWatchLater ? 'REMOVE FROM WATCH LIST' : 'ADD TO WATCH LIST'}}
-  </ion-button>
+
+  <!-- Creating a grid for the buttons. 2 Rows, 1 column on 1st row and 2 columns on 2nd row. This is similar stuff to flex grid etc. -->
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12">
+         <ion-button [href]="youtubeLink" target="_system" expand="block" color="danger">
+          <ion-icon slot="start" name="logo-Youtube"></ion-icon > WATCH TRAILER
+         </ion-button>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button (click)="favButtonClicked()" [routerLink]="['/fav-movies']" expand="block" [fill]="isFavourite ? 'solid' : 'outline'">
+          <ion-icon slot="start" name="heart"></ion-icon> {{isFavourite ? 'REMOVE FROM FAVOURITES' : 'ADD TO FAVOURITES'}}
+        </ion-button>
+      </ion-col>
+      <ion-col size="6">
+        <ion-button (click)="watchLaterButtonClicked()" [routerLink]="['/watch-later']" expand="block" [fill]="isWatchLater ? 'solid' : 'outline'">
+          <ion-icon slot="start" name="eye"></ion-icon> {{isWatchLater ? 'REMOVE FROM WATCH LIST' : 'ADD TO WATCH LIST'}}
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 
 
   <h1>Cast</h1>

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
+import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { home, heart, eye, bookmarks } from 'ionicons/icons';
+import { home, heart, eye, bookmarks, logoYoutube } from 'ionicons/icons';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
@@ -16,22 +16,24 @@ import { PersonalLists } from '../services/personal-lists';
   templateUrl: './movie-details.page.html',
   styleUrls: ['./movie-details.page.scss'],
   standalone: true,
-  imports: [IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent]
+  imports: [IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent, IonGrid, IonRow, IonCol]
 })
 export class MovieDetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData, private pl : PersonalLists ) {
-    addIcons({  home, heart, eye, bookmarks });
-    
-   }
+    addIcons({  home, heart, eye, bookmarks, logoYoutube });
+  }
 
-  storedMovieInfo : any = {}; // Setting this to empty object stopped errors with rendering before sd got movieInfo
-  
-  movieInfo : any = {};
+  // Declaring and setting these variables as empty to stop errors with rendering before api returns anything.
+  storedMovieID: any = {}; 
+  movieInfo : any = {}; 
   overview : string = "";
   title : string = "";
   posterPath : string = "";
+  id : string = "";
+  youtubeLink : string = "";
 
+  // Hold info on each cast and crew member
   cast: any;
   crew : any;
 
@@ -39,36 +41,62 @@ export class MovieDetailsPage  {
   isWatchLater : boolean = false;
 
 
+  // Runs when the page is loaded
   async ionViewWillEnter() {
 
+    // Intializing variables as empty to stop errors of missing info before api is called.
     this.overview = ""; 
     this.title = ""; 
     this.posterPath = "";
-
+    this.youtubeLink = "";
 
     this.cast = [];
     this.crew = [];
 
-    const id = await this.sd.get("selectedMovie");
-    
-    await this.getMovieInfo();
-    await this.getMovieCredits(id);
-    await this.getMovieDetails(id);
+    // Get the movie id from the storage as soon as page loaded.
+    const savedID = await this.sd.get("selectedMovie");
+    this.id = JSON.parse(savedID).id;
+   
+    //await this.getMovieID();
+    await this.getMovieCredits(this.id);
+    await this.getMovieDetails(this.id);
+    await this.getMovieTrailer(this.id);
 
-    this.isFavourite = this.pl.checkFavList( id );
-    this.isWatchLater = this.pl.checkWatchLaterList( id );
+    this.isFavourite = this.pl.checkFavList(this.id);
+    this.isWatchLater = this.pl.checkWatchLaterList(this.id);
     
  
   }
 
- async getMovieInfo(){
-    this.storedMovieInfo = JSON.parse(await this.sd.get("selectedMovie"));
+  
+  async getMovieTrailer(id: string) {
+    const options: HttpOptions = {
+      url: `https://api.themoviedb.org/3/movie/${this.id}/videos?api_key=${this.mhs.key}`
+    };
+    
+    let result = await this.mhs.get(options);
+    // Find the first YouTube trailer
+    const trailer = result.data.results.find(
+      (v: any) => v.site === 'YouTube' && v.type === 'Trailer'
+    );
+
+    if (trailer) {
+      console.log(result.data.results);
+      let trailerKey = trailer.key;
+      this.youtubeLink = `https://youtube.com/watch?v=${trailerKey}`
+
+      console.log(trailerKey);
+      console.log(this.youtubeLink);
+    }
+
+    //console.log(trailer);
+
   }
 
   
   async getMovieDetails(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}?api_key=${this.mhs.key}`
+      url: `https://api.themoviedb.org/3/movie/${this.id}?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
@@ -76,15 +104,12 @@ export class MovieDetailsPage  {
     this.title = result.data.title;
     this.overview = result.data.overview;
     this.posterPath = result.data.poster_path;
-    
-
-    console.log(result.data);
 
   }
 
   async getMovieCredits(id: string) {
     const options: HttpOptions = {
-      url: `https://api.themoviedb.org/3/movie/${this.storedMovieInfo.id}/credits?api_key=${this.mhs.key}`
+      url: `https://api.themoviedb.org/3/movie/${this.id}/credits?api_key=${this.mhs.key}`
     };
 
     let result = await this.mhs.get(options);
@@ -98,11 +123,11 @@ export class MovieDetailsPage  {
 
 
   async favButtonClicked() {
-    this.pl.toggleList("favMovieList", this.storedMovieInfo.id, this.title, this.posterPath );
+    this.pl.toggleList("favMovieList", this.storedMovieID.id, this.title, this.posterPath );
   }
 
   async watchLaterButtonClicked() {
-    this.pl.toggleList("watchLaterList", this.storedMovieInfo.id, this.title, this.posterPath );
+    this.pl.toggleList("watchLaterList", this.storedMovieID.id, this.title, this.posterPath );
   }
 
   

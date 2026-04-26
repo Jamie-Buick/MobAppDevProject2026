@@ -1,5 +1,12 @@
 1. Hidden API key in enviroment file, keeps it off github.
+
 2. Watch later list, user adds movies they want to watch later, using a the same service as favourites list.
+
 3. Add to watch later list button added on movie details page. Movies can be added or removed from the list.
+
 4. Using enter key event as well as button on search. Typical use of a search bar is to use enter key. 
+
 5. Created a function to limit the words shown in overview on home page. This allows the cards to be of similar size. 
+
+6. Added a watch trailer button that uses the API "https://api.themoviedb.org/3/movie/{movie_id}/videos". It returns all related videos and you need to search for the trailer.
+   the key can be used in the standard youtube URL "https://www.youtube.com/watch?v=KEY"
