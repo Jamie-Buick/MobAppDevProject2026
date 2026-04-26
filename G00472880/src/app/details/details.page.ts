@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg, IonThumbnail } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonThumbnail } from '@ionic/angular/standalone';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
 import { RouterLink } from '@angular/router';
-import { heart, home } from 'ionicons/icons';
+import { heart, home,bookmarks } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 
 @Component({
@@ -14,12 +14,12 @@ import { addIcons } from 'ionicons';
   templateUrl: './details.page.html',
   styleUrls: ['./details.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonImg, IonThumbnail]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonItem, IonLabel, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonList, IonThumbnail]
 })
 export class DetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData) { 
-    addIcons({ home, heart });
+    addIcons({ home, heart, bookmarks });
   }
 
   id : any;

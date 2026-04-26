@@ -22,6 +22,4 @@ export class StoredData {
     return await this.storage.get(key);
   }
 
-  
-
 }

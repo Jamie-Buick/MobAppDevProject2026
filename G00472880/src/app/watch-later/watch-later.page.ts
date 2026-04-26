@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonCard, IonCardTitle, IonCardHeader, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons'; // Required to register icons
-import { heart } from 'ionicons/icons'; // Import the specific icon
+import { heart, home } from 'ionicons/icons'; // Import the specific icon
 import { PersonalLists } from '../services/personal-lists';
 import { StoredData } from '../services/stored-data';
 
@@ -20,7 +20,7 @@ export class WatchLaterPage {
   watchLater: any;
 
   constructor(private pl : PersonalLists, private sd: StoredData) { 
-    addIcons({ heart});
+    addIcons({ heart, home});
   }
 
   async ionViewWillEnter() {

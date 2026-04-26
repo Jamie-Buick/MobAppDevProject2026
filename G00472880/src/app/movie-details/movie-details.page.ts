@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonText, IonCardHeader, IonCardTitle, IonCardContent } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { home, heart, eye, eyeOutline } from 'ionicons/icons';
+import { home, heart, eye, bookmarks } from 'ionicons/icons';
 import { MyHttp } from '../services/http';
 import { StoredData } from '../services/stored-data';
 import { HttpOptions } from '@capacitor/core';
@@ -21,7 +21,7 @@ import { PersonalLists } from '../services/personal-lists';
 export class MovieDetailsPage  {
 
   constructor(private mhs:MyHttp, private sd: StoredData, private pl : PersonalLists ) {
-    addIcons({  home, heart, eye });
+    addIcons({  home, heart, eye, bookmarks });
     
    }
 
