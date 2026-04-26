@@ -7,13 +7,11 @@ import { environment } from 'src/environments/environment';
 })
 export class MyHttp {
   
-public key = environment.apiKey;
+  // API key for the movie 
+  public key = environment.apiKey;
 
-async get(options : HttpOptions){
-  return await CapacitorHttp.get(options);
-}
-
-
-
-
+  // Http get request using capacitor.
+  async get(options : HttpOptions){
+    return await CapacitorHttp.get(options);
+  }
 }
