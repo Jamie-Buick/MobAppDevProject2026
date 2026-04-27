@@ -16,17 +16,20 @@ import { StoredData } from '../services/stored-data';
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonButton, IonIcon, RouterLink, IonCard, IonCardHeader, IonCardTitle, IonCardContent]
 })
 export class FavMoviesPage  {
-
+  
+  // Constructor - dependancy injection of the person list and stored data storage services. 
   constructor(private pl : PersonalLists, private sd: StoredData) { 
-    addIcons({  home, bookmarks });
+    addIcons({  home, bookmarks }); // Initalize required icons.
   }
 
-  favMovies : any;
+  favMovies : any; 
 
+  // Ionic life cycle. This is fired when the details page component is being routed to and is about to animate the view.
   async ionViewWillEnter() {
-    this.favMovies = await this.pl.getFavList();
+    this.favMovies = await this.pl.getFavList(); // Get the list of favourite movies from the memory using the pl service
   }
 
+  // The user can select a movie from the list. We need to save the ID of the movie selected so that the movie details can be rendered with the correct movie.
   async setMovieID(id : string) {
     const movieObj = {
       id: id,

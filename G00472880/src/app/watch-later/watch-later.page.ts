@@ -18,16 +18,18 @@ import { StoredData } from '../services/stored-data';
 export class WatchLaterPage {
  
   watchLater: any;
+  // Constructor - dependancy injection of the personlist and stored data services. 
 
   constructor(private pl : PersonalLists, private sd: StoredData) { 
-    addIcons({ heart, home});
+    addIcons({ heart, home}); // init icons for page.
   }
 
+  // Get the watch later list from memory when component loading.
   async ionViewWillEnter() {
     this.watchLater = await this.pl.getWatchLaterList();
   }
 
-
+  // Save the movie ID if a movie is selected by the user.
   async setMovieID(id : string) {
     const movieObj = {
       id: id,

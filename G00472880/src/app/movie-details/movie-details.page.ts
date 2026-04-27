@@ -20,8 +20,9 @@ import { PersonalLists } from '../services/personal-lists';
 })
 export class MovieDetailsPage  {
 
+  // Constructor - dependancy injection of the http service and the personlist and stored data services. 
   constructor(private mhs:MyHttp, private sd: StoredData, private pl : PersonalLists ) {
-    addIcons({  home, heart, eye, bookmarks, logoYoutube });
+    addIcons({  home, heart, eye, bookmarks, logoYoutube }); // init required icons for this page.
   }
 
   // Declaring and setting these variables as empty to stop errors with rendering before api returns anything.
@@ -36,6 +37,7 @@ export class MovieDetailsPage  {
   cast: any;
   crew : any;
 
+  // Is the movie currently within the fav or watch later lists.
   isFavourite : boolean = false;
   isWatchLater : boolean = false;
 
@@ -57,19 +59,17 @@ export class MovieDetailsPage  {
     this.id = JSON.parse(savedID).id;
    
     //await this.getMovieID();
-    await this.getMovieCredits(this.id);
-    await this.getMovieDetails(this.id);
-    await this.getMovieTrailer(this.id);
-    
-    console.log(this.id);
-
-    console.log(this.isFavourite = this.pl.checkFavList(this.id));
-    this.isWatchLater = this.pl.checkWatchLaterList(this.id);
-    
- 
+    await this.getMovieCredits(this.id); // Get the movie credits
+    await this.getMovieDetails(this.id); // Get the movie details
+    await this.getMovieTrailer(this.id); // Get the movie trailer link
+   
+    // check if the movie is currently on the favourite or watch later lists.
+    this.isFavourite = this.pl.checkFavList(this.id);
+    this.isWatchLater = this.pl.checkWatchLaterList(this.id); 
+  
   }
 
-  
+  // Function to get the link for the movie trailer
   async getMovieTrailer(id: string) {
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/movie/${this.id}/videos?api_key=${this.mhs.key}`
@@ -81,6 +81,7 @@ export class MovieDetailsPage  {
       (v: any) => v.site === 'YouTube' && v.type === 'Trailer'
     );
 
+    // if a trailer is found, build up the the youtube link using the trailer key from the api/
     if (trailer) {
       let trailerKey = trailer.key;
       this.youtubeLink = `https://youtube.com/watch?v=${trailerKey}`
@@ -89,7 +90,7 @@ export class MovieDetailsPage  {
 
   }
 
-  
+  // Get movie details using the api, title, overview and poster path.
   async getMovieDetails(id: string) {
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/movie/${this.id}?api_key=${this.mhs.key}`
@@ -103,6 +104,7 @@ export class MovieDetailsPage  {
 
   }
 
+  // Get movie credits such as all cast and crew involved in the movie.
   async getMovieCredits(id: string) {
     const options: HttpOptions = {
       url: `https://api.themoviedb.org/3/movie/${this.id}/credits?api_key=${this.mhs.key}`
@@ -113,15 +115,17 @@ export class MovieDetailsPage  {
     this.crew = result.data.crew;
   }
 
+  // Save the person ID from the API results when they are selected. This id can be used to call other api.
   async savePersonID(id : string) {
     await this.sd.set("selectedPerson", id);
   }
 
-
+  // If the button is clicked either add or remove from list
   async favButtonClicked() {
     this.pl.toggleList("favMovieList", this.id, this.title, this.posterPath );
   }
 
+  // If the button is clicked either add or remove from list
   async watchLaterButtonClicked() {
     this.pl.toggleList("watchLaterList", this.id, this.title, this.posterPath );
   }

@@ -18,15 +18,17 @@ import { StoredData } from '../services/stored-data';
   imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonIcon, IonButtons, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardContent, CommonModule, FormsModule, IonInput, RouterLink],
 })
 export class HomePage {
-link: any;
+
+  // Constructor - dependancy injection of the http and stored data services. 
   constructor(private mhs:MyHttp, private sd: StoredData) {
-    addIcons({ heart, heartOutline, bookmarks, trashBin, search, close });
+    addIcons({ heart, heartOutline, bookmarks, trashBin, search, close }); // init required icons for this page.
   }
 
   movies: any;
   title: string = "Today's Trending";
   userInput : string = "";
 
+  // calls the get trending movies function as soon as component loads.
   async ngOnInit() {
     this.getTrendingMovies();
   }
@@ -39,21 +41,15 @@ link: any;
     };
 
     let result = await this.mhs.get(options);
-    this.movies = result.data.results;
-   // console.log(options.url);
-   // console.log(result.data);
-    //console.log(this.trendingMovies);
-  
+    this.movies = result.data.results; 
   }
   
 
 
   // Get the searched movie if the input is not empty
   async getUserInput() {
-    //console.log("Input value:", this.userInput);
     if ( (this.userInput.trim() !== "" ) ) { // handles empty search or a whitespace search
 
-      //console.log(this.userInput);
       this.title = this.userInput;
   
       const options: HttpOptions = {
@@ -62,10 +58,7 @@ link: any;
   
       let result = await this.mhs.get(options);
       this.movies = result.data.results;
-      
-     // console.log(options.url);
-     // console.log(result.data);
-     
+  
     }
     else {
       this.getTrendingMovies(); 
@@ -73,6 +66,7 @@ link: any;
     
   }
  
+  // Save the ID of the movie that the user has selected on the home page.
   async setMovieID(id : string) {
     const movieObj = {
       id: id,
